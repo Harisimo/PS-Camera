@@ -1,0 +1,6 @@
+LIBRARY "pscam-mediasource"
+EXPORTS
+    DllGetClassObject
+    DllCanUnloadNow
+    DllRegisterServer
+    DllUnregisterServer

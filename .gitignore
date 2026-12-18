@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build / artifacts / captures
+build/
+out/
+artifacts/
+*.log
+logs/
+
+# Downloaded third-party binaries (hash-pinned; see docs/third-party.md)
+third_party/firmware/*.bin
+third_party/libusb/*.dll
+third_party/libusb/*.7z
+third_party/libusb/_extract/
+third_party/libusb/archive/
+third_party/vbcable/*.zip
+*.obj
+
+# Offline firmware side-load candidate at repository/package root
+/firmware.bin
+
+# Temp / scratch
+*.tmp
+*.temp
+.download-temp/
+.tmp/
+
+# Agent tooling (created during sessions, not project content)
+.serena/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Packaged release (untracked; zip built at workspace root)
+PS-Camera-v1.0.0/
+PS-Camera-v1.0.0.zip
+*.pdb

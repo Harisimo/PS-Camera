@@ -1,0 +1,6 @@
+# ov580-firmware.bin - hash manifest (see docs/third-party.md in the source repository / THIRD_PARTY_NOTICES.md in the release package)
+# Source: https://raw.githubusercontent.com/psxdev/OrbisEyeCam/b823725f34fcf67d83f398a88b7ca48ed84ad746/bin/firmware.bin
+SHA256  09513d1068b9b5e23b09e03bca5640ed4d01830b034b9802395006b14a927b01  ov580-firmware.bin
+SHA1    8b8a6621d358f6782c2e3b31aac2cdfb25102c00  ov580-firmware.bin
+MD5     24afe3c941dc599aafd23ac5170a4d14  ov580-firmware.bin
+SIZE    68032  ov580-firmware.bin

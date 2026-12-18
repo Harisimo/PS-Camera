@@ -1,0 +1,5 @@
+# libusb 1.0.30 (Windows) - see docs/third-party.md in the source repository / THIRD_PARTY_NOTICES.md in the release package
+# Archive: https://github.com/libusb/libusb/releases/download/v1.0.30/libusb-1.0.30.7z
+# Archive SHA256  7fb1dfec805b97983763d7d0ae244320da12add1003d4249c96cc4d586398c79  libusb-1.0.30.7z
+# DLL SHA256      7cbf37e76dae9c840c7e8dbf7348ee8897dcc86c8ba45e46ada60b89411569f7  libusb-1.0.dll
+# DLL source in archive: VS2022\MS64\dll\libusb-1.0.dll

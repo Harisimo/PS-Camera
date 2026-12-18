@@ -1,0 +1,51 @@
+; PSCamera Project - WinUSB INF for the PS4 Camera RUNNING mode only.
+; Binds WinUSB to USB\VID_05A9&PID_058B&MI_00 (the IAD/UVC function node),
+; so our own pscam-app can own VC+VS interfaces for register init + isoch.
+; Boot mode (PID_0580) is intentionally NOT covered: the pre-existing
+; The pre-existing boot-mode WinUSB binding is left untouched.
+; Inbox WinUSB.sys is the driver; this INF only adds the binding.
+; Original work for this project (standard WinUSB INF pattern per
+; Microsoft "WinUSB Installation for Developers" documentation).
+
+[Version]
+Signature="$Windows NT$"
+Class=USBDevice
+ClassGuid={88bae032-5a81-49f0-bc3d-a4ff138216d6}
+Provider=%ProviderName%
+DriverVer=12/11/2026,1.0.0.0
+CatalogFile=pscam-running.cat
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64.10.0...26100
+
+[Standard.NTamd64.10.0...26100]
+%DeviceName%=MyDevice, USB\VID_05A9&PID_058B&MI_00
+
+[MyDevice.NT]
+Include=winusb.inf
+Needs=WINUSB.NT
+
+[MyDevice.NT.HW]
+AddReg=DevAddReg
+
+[DevAddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"%DeviceInterfaceGUID%"
+
+[MyDevice.NT.Services]
+Include=winusb.inf
+Needs=WINUSB.NT.Services
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+
+[Strings]
+ProviderName="PSCamera Project"
+ManufacturerName="PSCamera Project"
+DeviceName="PS4 Camera (Running, WinUSB)"
+DiskName="PSCamera Installation"
+DeviceInterfaceGUID="{09400284-9E3A-49D7-91C1-57AFB5FD1A14}"

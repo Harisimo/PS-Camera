@@ -1,0 +1,55 @@
+PSCamera Project
+Copyright (C) 2026 PSCamera Project Contributors
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+MA 02110-1301, USA.  The full license text is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+and is included in this distribution as licenses/GPL-2.0.txt.
+
+Attribution / third-party notices
+----------------------------------
+* src/pscam-app/register_tables.h: OV580/OV9713/AK5703 register-init
+  tables transcribed (values substituted for symbolic constants) from
+  bigboss-ps3dev/PS4EYECam driver/include/ps4eye_regs.h, following that
+  project's init_registers() sequence. PS4EYECam is GPL-2.0:
+  https://github.com/bigboss-ps3dev/PS4EYECam - this project therefore
+  carries GPL-2.0-or-later as above. Register addresses/values are
+  hardware programming facts for the OV580 bridge, OV9713 sensors and
+  AK5703 ADC.
+* Protocol/layout facts documented from upstream sources read as
+  documentation (no code copied): ps4eye/ps4eye (firmware upload),
+  psxdev/OrbisEyeCam (upload sequence), bigboss-ps3dev/PS4EYECam
+  (packed-frame layout, register tunnel), BumbleTree/PSCam4Windows
+  (Windows bring-up order, payload-offset correction, AE/PU behaviour,
+  mic demux layout), Microsoft Windows-Camera VirtualCamera sample and
+  SDK documentation (MF virtual camera contract).
+* Sony OV580 firmware blob: NOT part of this program, the release package
+  or the repository, and never redistributed by this project. It is fetched
+  at INSTALL TIME from a hash-pinned community source (psxdev/OrbisEyeCam,
+  with a Hackinside mirror; a verified offline side-load is also accepted)
+  into C:\ProgramData\PSCamera\app\firmware\, checked against pinned
+  size/SHA-256/SHA-1/MD5, and is NOT included in the package or zip.
+  See docs/third-party.md in the source repository /
+  THIRD_PARTY_NOTICES.md in the release package. The blob remains under
+  its owner's proprietary terms and is not covered by the project's
+  GPL-2.0-or-later license.
+* libusb: vendored by explicit sidecar DLL at build/install time from the
+  official libusb 1.0.30 release (LGPL-2.1-or-later; see that release's
+  COPYING and the packaged licenses/LGPL-2.1.txt). Not linked into this
+  repository.
+* VB-CABLE (VB-Audio): optional mic-delivery driver, fetched at install
+  time only (never bundled), a user-approved exception. Its own
+  licence applies (donationware; see docs/third-party.md in the source
+  repository / THIRD_PARTY_NOTICES.md in the release package).
